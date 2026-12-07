@@ -94,6 +94,13 @@ release, but sometimes it is also useful after creating a new branch.
 If the project depends on Pkg and its manifest is empty, Julia 1.12 otherwise fails with a
 `KeyError` in the precompilation.
 
+**Implementation note:** empty `Manifest-v<version>.toml` before `Pkg.update()`, so that
+every package is resolved anew. In a workspace, `Pkg.update()` in the root only updates
+the packages that the root project depends on; packages that only a workspace project
+(`examples`, `test`, `docs`) depends on keep the version recorded in an existing
+manifest. If the manifest is kept, run `Pkg.update()` in the root and in each project of
+`[workspace] projects`.
+
 ## Parameters
 All scripts shall support the following parameters:
 - `-h`
