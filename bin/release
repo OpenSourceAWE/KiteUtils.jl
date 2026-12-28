@@ -13,7 +13,7 @@ print_usage() {
     echo "  ./bin/release            Register the head of the default branch"
     echo "  ./bin/release --dry-run  Print the version, commit and release notes, then exit"
     echo "  ./bin/release --yes      Skip the confirmation prompt"
-    echo "  ./bin/release --sha SHA  Register a specific commit instead"
+    echo "  ./bin/release --sha SHA  Register another commit of the default branch"
     echo "  ./bin/release -h"
     echo
     echo "Reads the version from Project.toml and the release notes from the top"
@@ -47,6 +47,10 @@ done
 
 _repo=$(gh api 'repos/{owner}/{repo}' -q .full_name)
 _sha=$(gh api "repos/$_repo/commits/${_sha:-HEAD}" -q .sha)
+case $(gh api "repos/$_repo/compare/$_sha...HEAD" -q .status) in
+    ahead|identical) ;;
+    *) echo "Commit $_sha is not on the default branch of $_repo." >&2; exit 1 ;;
+esac
 _project=$(read_at_commit Project.toml)
 _changelog=$(read_at_commit CHANGELOG.md)
 
@@ -67,16 +71,9 @@ if [[ "$_changelog_version" != "v$_version" ]]; then
 fi
 
 _notes=$(awk '
-    /^## / { n++; if (n == 1) next }
-    n == 1 { print }
-' <<<"$_changelog" | awk '
-    { lines[NR] = $0 }
-    END {
-        start = 1; while (start <= NR && lines[start] ~ /^[[:space:]]*$/) start++
-        end = NR; while (end >= start && lines[end] ~ /^[[:space:]]*$/) end--
-        for (i = start; i <= end; i++) print lines[i]
-    }
-')
+    /^## / { sections++; next }
+    sections == 1 && (started || NF) { started = 1; print }
+' <<<"$_changelog")
 
 if [[ -z "$_notes" ]]; then
     echo "No release notes found under the '## v$_version' section." >&2
