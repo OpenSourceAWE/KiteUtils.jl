@@ -102,8 +102,7 @@ rot(pos_kite, pos_before, v_app)
 ## Coordinate system transformations
 ```@docs
 fromENU2EG
-fromEG2W
-fromW2SE
+fromENU2SE
 fromKS2EX
 fromEX2EG
 ```
@@ -116,12 +115,11 @@ angles_from_wind_vec
 
 ## Geometric calculations
 Calculate the elevation angle, the azimuth angle and the ground distance based on the kite position. In addition,
-calculate the heading angle, the heading vector, the asin and acos (safe versions) and the initial kite reference frame.
+calculate the heading angle, the course angle, the asin and acos (safe versions) and the initial kite reference frame.
 ```@docs
 calc_elevation
 calc_heading
 calc_course
-calc_heading_w
 azimuth_east
 azimuth_north
 azn2azw
