@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## KiteUtils v0.15.0 2026-12-28
 
 ### Changed
 
