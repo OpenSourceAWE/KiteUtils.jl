@@ -21,12 +21,23 @@ concurrency:
 
 jobs:
   test:
+    name: test
     uses: ./.github/workflows/ReusableTest.yml
     with:
       os: ubuntu-latest
-      version: "1"
+      version: ${{ matrix.version }}
       arch: x64
+      prerelease: ${{ matrix.prerelease }}
       allow_failure: false
-      run_codecov: true
+      run_codecov: ${{ matrix.version == '1' }}
     secrets:
       codecov_token: ${{ secrets.CODECOV_TOKEN }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: "1"
+            prerelease: false
+          # 1.14 has no release yet, so its release candidate is tested
+          - version: "1.14"
+            prerelease: true
