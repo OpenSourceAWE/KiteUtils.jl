@@ -8,10 +8,15 @@
 - BREAKING: the Small Earth frame is right-handed with z along the outward radial: x up the sphere, y to the right as seen from the ground station. `fromENU2SE`, the new name of `fromW2SE`, returns the y and z components with the opposite sign.
 - `fromW2SE` is renamed to `fromENU2SE`, because it takes an ENU vector and `azimuth_east`. The old name is deprecated and still works.
 - `load_log` does not convert the heading and the course of older logs: in a log of a flight simulated with KiteModels they keep the old sign, so they look mirrored next to a new one. The version of KiteUtils that wrote an `.arrow` log is `load_log(name).metadata["kiteutils_version"]`; it is missing in logs written before v0.13. They are not converted automatically, because not every package that writes logs used the old sign.
+- The functions for modifying yaml files, `readfile`, `writefile`, `change_value`, `update_yaml_scalar`, `insert_yaml_scalar_in_section`, `get_comment` and `get_unit`, are declared `public`; they were documented, but not part of the public API.
 
 ### Removed
 
 - BREAKING: `calc_heading_w` and `fromEG2W`, the nose vector in the wind frame and the rotation from the ground-station to the wind frame. Nothing in the package used them any more: the heading and the course do not depend on the wind direction.
+
+### Fixed
+
+- `change_value` replaces the whole value of a line with a multibyte character, e.g. `°` or `ü`, and no comment; it kept the end of the old value, because it took the number of characters as the last index. A new value with a multibyte character no longer fails with a `StringIndexError`.
 
 ## KiteUtils v0.14.2 2026-11-08
 
@@ -34,12 +39,10 @@
 ### Changed
 
 - BREAKING: `azimuth_east` turns anti-clockwise seen from above, `atan(y, x)`, like `azimuth_north` and the wind-frame azimuth; it turned clockwise before. Code that used `-azimuth_east(vec)` as the right-handed angle now uses `azimuth_east(vec)`.
-- the functions for modifying yaml files, `readfile`, `writefile`, `change_value`, `update_yaml_scalar`, `insert_yaml_scalar_in_section`, `get_comment` and `get_unit`, are declared `public`; they were documented, but not part of the public API
 
 ### Fixed
 
 - The docstring of `azn2azw` says the wind-frame azimuth turns anti-clockwise, as it does; it said clockwise.
-- `change_value` replaces the whole value of a line with a multibyte character, e.g. `°` or `ü`, and no comment; it kept the end of the old value, because it took the number of characters as the last index. A new value with a multibyte character no longer fails with a `StringIndexError`
 
 ## KiteUtils v0.13.3 2026-10-21
 
