@@ -17,6 +17,7 @@ jobs:
       os: ${{ matrix.os }}
       version: ${{ matrix.version }}
       arch: ${{ matrix.arch }}
+      prerelease: ${{ matrix.prerelease == true }}
       allow_failure: ${{ matrix.allow_failure }}
       run_codecov: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' }}
     secrets:
@@ -39,3 +40,9 @@ jobs:
             arch: aarch64
           - os: windows-latest
             arch: x64
+          # 1.14 has no release yet, so its release candidate is tested, on Linux only
+          - os: ubuntu-latest
+            arch: x64
+            version: "1.14"
+            prerelease: true
+            allow_failure: false

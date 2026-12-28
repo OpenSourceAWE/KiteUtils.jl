@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: x64
+      prerelease:
+        required: false
+        type: boolean
+        # true: setup-julia may take a release candidate if the version has no release yet
+        default: false
       allow_failure:
         required: false
         type: boolean
@@ -42,6 +47,7 @@ jobs:
         with:
           version: ${{ inputs.version }}
           arch: ${{ inputs.arch }}
+          include-all-prereleases: ${{ inputs.prerelease }}
       - name: Use Julia cache
         uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
