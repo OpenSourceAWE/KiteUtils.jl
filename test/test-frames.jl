@@ -8,7 +8,7 @@ using KiteUtils
 # that the KA formulation can be shown to reproduce it exactly.
 function heading_KS_reference(orientation, elevation, azimuth)
     nose_ENU = fromNED2ENU(fromKS2EX(SVector(1.0, 0.0, 0.0), orientation))
-    headingSE = fromW2SE(nose_ENU, elevation, azimuth)
+    headingSE = fromENU2SE(nose_ENU, elevation, azimuth)
     angle = atan(headingSE[2], headingSE[1])
     angle < 0 ? angle + 2π : angle
 end

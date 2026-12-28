@@ -119,7 +119,7 @@ The **SE** (Small Earth) reference frame is neither a world nor a body frame: it
 
 The heading and the course are the angle of a direction in the xy plane, measured from x towards y: zero towards zenith, positive as a right-handed rotation about the outward radial. See [Heading Angle](@ref).
 
-An SE vector carries no body convention. A vector is resolved to ENU first, then passed through [`fromW2SE`](@ref) with [`azimuth_east`](@ref) as the azimuth; no wind direction enters. [`fromENU2NED`](@ref) converts between those two frames only and does not apply to an SE vector. See [Small earth reference frame](@ref) for the role of the frame.
+An SE vector carries no body convention. A vector is resolved to ENU first, then passed through [`fromENU2SE`](@ref) with [`azimuth_east`](@ref) as the azimuth; no wind direction enters. [`fromENU2NED`](@ref) converts between those two frames only and does not apply to an SE vector. See [Small earth reference frame](@ref) for the role of the frame.
 
 ## Wind direction
 The `upwind_dir` (degrees) is the direction the wind is coming from. Zero is at north; clockwise positive.

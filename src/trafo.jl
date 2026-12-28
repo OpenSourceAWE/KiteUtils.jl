@@ -20,14 +20,17 @@ function fromENU2EG(pointENU)
 end
 
 """
-    fromW2SE(vector, elevation, azimuth)
+    fromENU2SE(vector, elevation, azimuth)
 
-Transform a vector from a horizontal, z-up frame to the Small Earth (SE) frame at the kite
-position `(elevation, azimuth)` [rad]: ENU with [`azimuth_east`](@ref), or the Wind frame
-with the wind-frame azimuth. SE has x up the sphere towards zenith, y to the right seen
-from the ground station and z along the outward radial.
+Transform a vector from the ENU (east, north, up) frame to the Small Earth (SE) frame at the
+kite position `(elevation, azimuth)` [rad], with `azimuth` as [`azimuth_east`](@ref). SE has
+x up the sphere towards zenith, y to the right seen from the ground station and z along the
+outward radial.
+
+A vector in the Wind frame can be passed too, together with the wind-frame azimuth: both
+frames have z up and measure their azimuth from their own x axis.
 """
-function fromW2SE(vector, elevation, azimuth)
+function fromENU2SE(vector, elevation, azimuth)
     up_sphere = SVector(-sin(elevation) * cos(azimuth), -sin(elevation) * sin(azimuth),
                         cos(elevation))
     right = SVector(sin(azimuth), -cos(azimuth), zero(azimuth))
@@ -35,6 +38,8 @@ function fromW2SE(vector, elevation, azimuth)
                      sin(elevation))
     SVector(up_sphere ⋅ vector, right ⋅ vector, radial ⋅ vector)
 end
+
+@deprecate fromW2SE(vector, elevation, azimuth) fromENU2SE(vector, elevation, azimuth)
 
 """ 
     fromKS2EX(vector, orientation)
@@ -60,29 +65,6 @@ function fromEX2EG(vector)
                            0 -1  0;
                            0  0 -1]
     rotateEX2EG * vector
-end
-
-"""
-    fromEG2W(vector, down_wind_direction = pi/2.0)
-
-Transform a vector (x,y,z) from Earth Groundstation to Wind reference frame.
-"""
-function fromEG2W(vector, down_wind_direction = pi/2.0)
-    rotateEG2W =    @SMatrix[cos(down_wind_direction) -sin(down_wind_direction)  0;
-                             sin(down_wind_direction)  cos(down_wind_direction)  0;
-                             0                        0                      1]
-    rotateEG2W * vector
-end
-
-"""
-    calc_heading_w(attitude, down_wind_direction = pi/2.0)
-
-Calculate the heading vector in wind reference frame from a `KA` attitude. See
-[`orient_matrix`](@ref) for the accepted forms of `attitude`.
-"""
-function calc_heading_w(attitude, down_wind_direction = pi/2.0)
-    nose = -orient_matrix(attitude)[:, 1]
-    fromEG2W(fromENU2EG(nose), down_wind_direction)
 end
 
 """
@@ -117,7 +99,7 @@ function calc_course(velocityENU, elevation, azimuth; respos=true)
 end
 
 function se_angle(vectorENU, elevation, azimuth, respos)
-    vectorSE = fromW2SE(vectorENU, elevation, azimuth)
+    vectorSE = fromENU2SE(vectorENU, elevation, azimuth)
     angle = atan(vectorSE[begin+1], vectorSE[begin])
     respos && angle < 0 ? angle + 2π : angle
 end

@@ -57,7 +57,7 @@ All source files that start with an underscore (`_`) are auto-generated from `sr
 ### Coordinate Transformations
 - `fromENU2NED()`, `fromNED2ENU()`: ENU ↔ NED world vectors
 - `fromKS2KA()`, `fromKA2KS()`: KS ↔ KA orientations
-- `fromENU2EG()`, `fromEG2W()`, `fromW2SE()`: ENU → Earth-Ground → Wind → Small Earth
+- `fromENU2EG()`: ENU → Earth Groundstation; `fromENU2SE()`: ENU → Small Earth
 - `fromKS2EX()`, `fromEX2EG()`: sensor ingest
 - `azimuth_north()`, `azimuth_east()`: Azimuth calculations
 - `calc_elevation()`, `ground_dist()`: Distance and elevation calculations

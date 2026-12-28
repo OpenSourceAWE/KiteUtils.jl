@@ -23,7 +23,7 @@ $$\mathbf{x}_\mathrm{SE} = \begin{pmatrix} -\sin\beta\cos\varphi \\ -\sin\beta\s
 \mathbf{y}_\mathrm{SE} = \begin{pmatrix} \sin\varphi \\ -\cos\varphi \\ 0 \end{pmatrix}, \quad
 \mathbf{z}_\mathrm{SE} = \begin{pmatrix} \cos\beta\cos\varphi \\ \cos\beta\sin\varphi \\ \sin\beta \end{pmatrix}.$$
 
-$\mathbf{x}_\mathrm{SE}$ points up the sphere towards zenith, $\mathbf{y}_\mathrm{SE}$ to the right seen from the ground station and $\mathbf{z}_\mathrm{SE}$ along the outward radial, so the frame is right-handed. [`fromW2SE`](@ref) applies this rotation. The same rotation takes a vector from the Wind frame when $\varphi$ is the wind-frame azimuth, since both frames have z up and measure their azimuth from their own x axis.
+$\mathbf{x}_\mathrm{SE}$ points up the sphere towards zenith, $\mathbf{y}_\mathrm{SE}$ to the right seen from the ground station and $\mathbf{z}_\mathrm{SE}$ along the outward radial, so the frame is right-handed. [`fromENU2SE`](@ref) applies this rotation. The same rotation takes a vector from the Wind frame when $\varphi$ is the wind-frame azimuth, since both frames have z up and measure their azimuth from their own x axis.
 
 ## Heading angle definition
 
