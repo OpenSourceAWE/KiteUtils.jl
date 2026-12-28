@@ -21,23 +21,25 @@ concurrency:
 
 jobs:
   test:
-    name: test
     uses: ./.github/workflows/ReusableTest.yml
     with:
       os: ubuntu-latest
-      version: ${{ matrix.version }}
+      version: "1"
       arch: x64
-      prerelease: ${{ matrix.prerelease }}
       allow_failure: false
-      run_codecov: ${{ matrix.version == '1' }}
+      run_codecov: true
     secrets:
       codecov_token: ${{ secrets.CODECOV_TOKEN }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - version: "1"
-            prerelease: false
-          # 1.14 has no release yet, so its release candidate is tested
-          - version: "1.14"
-            prerelease: true
+  # A job of its own, so that the name of the check of the job above does not change.
+  # 1.14 has no release yet: `prerelease` lets setup-julia take its release candidate.
+  test-prerelease:
+    uses: ./.github/workflows/ReusableTest.yml
+    with:
+      os: ubuntu-latest
+      version: "1.14"
+      arch: x64
+      prerelease: true
+      allow_failure: false
+      run_codecov: false
+    secrets:
+      codecov_token: ${{ secrets.CODECOV_TOKEN }}
