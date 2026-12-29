@@ -106,9 +106,10 @@ menu() {
         return 1
     fi
     julia --startup-file=no -e '
-        using REPL.TerminalMenus
+        using REPL, REPL.TerminalMenus
         default, prompt, options = ARGS[1], ARGS[2], ARGS[3:end]
-        term = TerminalMenus.default_terminal(; out=stderr)
+        # TerminalMenus.default_terminal does not exist before Julia 1.12
+        term = REPL.Terminals.TTYTerminal(get(ENV, "TERM", "dumb"), stdin, stderr, stderr)
         cursor = something(findfirst(==(default), options), 1)
         choice = request(term, prompt, RadioMenu(options; pagesize=length(options)); cursor)
         choice == -1 && exit(1)
